@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>多模态数据分析师Agent</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <div class="container">
+        <h1>📊 多模态数据分析师Agent</h1>
+        <p class="subtitle">上传图表图片和数据文件（CSV/Excel/JSON），生成专业数据分析报告</p>
+        <div style="text-align: center; margin-bottom: 20px; padding: 15px; background: #e8f4f8; border-radius: 10px;">
+            <strong>✨ 功能：</strong> 支持Excel/JSON | 数据质量评估 | 自动图表 | 报告导出 | 历史记录
+        </div>
+        
+        <form id="analysisForm">
+            <div class="upload-section">
+                <div class="upload-box">
+                    <h3>📈 上传图表图片</h3>
+                    <div class="file-input-wrapper">
+                        <div class="file-input">
+                            <input type="file" id="imageInput" accept="image/*">
+                        </div>
+                        <div id="imageFileInfo" class="file-info" style="display: none;">
+                            <span id="imageFileName"></span>
+                            <button type="button" class="remove-btn" onclick="removeImage()">删除</button>
+                        </div>
+                    </div>
+                    <img id="imagePreview" class="preview" style="display: none;">
+                </div>
+                
+                <div class="upload-box">
+                    <h3>📄 上传数据文件</h3>
+                    <div style="font-size: 0.9em; color: #666; margin-bottom: 10px;">
+                        支持格式：CSV, Excel (.xlsx, .xls), JSON
+                    </div>
+                    <div class="file-input-wrapper">
+                        <div class="file-input">
+                            <input type="file" id="csvInput" accept=".csv,.xlsx,.xls,.json">
+                        </div>
+                        <div id="csvFileInfo" class="file-info" style="display: none;">
+                            <span id="csvFileName"></span>
+                            <button type="button" class="remove-btn" onclick="removeCsv()">删除</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 数据预览 -->
+            <div id="dataPreviewBox" class="preview-box" style="display: none;">
+                <h3>📋 数据预览</h3>
+                <div id="dataPreviewContent" class="preview-content"></div>
+            </div>
+            
+            <div class="requirements-box">
+                <label for="requirementsInput">💡 分析要求（可选）</label>
+                <textarea 
+                    id="requirementsInput" 
+                    placeholder="请输入您的分析要求，例如：&#10;- 重点关注销售额趋势&#10;- 分析异常值原因&#10;- 提供改进建议"
+                ></textarea>
+            </div>
+            
+            <div style="margin: 20px 0; padding: 15px; background: #f0f0f0; border-radius: 10px;">
+                <label style="display: flex; align-items: center; cursor: pointer;">
+                    <input type="checkbox" id="generateCharts" checked style="margin-right: 10px; width: 20px; height: 20px;">
+                    <span>📊 自动生成数据可视化图表</span>
+                </label>
+            </div>
+            
+            <button type="submit" class="btn" id="analyzeBtn">
+                🚀 开始分析
+            </button>
+        </form>
+        
+        <div class="loading" id="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 15px;">正在分析数据，请稍候...</p>
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <p id="progressText" style="margin-top: 10px; font-size: 0.9em;">0%</p>
+        </div>
+        
+        <div class="error" id="error"></div>
+        
+        <div class="result-section" id="resultSection">
+            <div class="result-header">
+                <h2>📋 分析报告</h2>
+                <div class="result-actions">
+                    <button class="action-btn" onclick="downloadReport()">⬇️ 下载</button>
+                    <button class="action-btn" onclick="copyReport()">📋 复制</button>
+                    <button class="action-btn" onclick="shareReport()">🔗 分享</button>
+                </div>
+            </div>
+            <div class="result-content" id="resultContent"></div>
+        </div>
+    </div>
+    
+    <script src="/static/js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+﻿【背景】多模态数据分析模型，目前csv数据格式可以正常读取使用，并且正常生成，下载报告、图像等
+
+【问题】由于您未提供具体的图表和CSV数据，我将基于一个假设的场景来生成一份数据分析报告。
+如果您能提供实际的数据文件或图表图片，我可以根据具体数据进行更详细的分析。。。
+
+1.  数据（png附件图片）已上传，但Agent未能正常识别和读取图片，故不能正常调用模型能力进行多模态数据分析。
+请修复此bug！
+问题1：.env中配置的qwen_max不是多模态模型
+解决：单独选择qwen-vl-plus多模态模型通过dashscope.Generation接口调用
+问题2:DataAnalystAgent 内部使用的 LangChain 的 ChatOpenAI 接口不支持多模态，只用于纯文本
+解决：绕过 LangChain的ChatOpenAI接口，直接调用阿里云的 dashscope.Generation接口
+
+
+2.   数据（.xlsx附件表格）已上传，但Agent未能正常识别和读取图片，故不能正常调用模型能力进行多模态数据分析。
+请修复此bug！
+问题1. Excel 文件中的 datetime 列（如“故障发生时间”）被 pandas 读为 datetime 对象，但在生成 JSON 报告时未序列化
+解决：在 json_utils/convert_to_serializable 中增加对 datetime.datetime 和 datetime.date 的处理，转换为 ISO 格式字符串（如 "2025-11-27T10:30:00"）。
+问题2：file_processor/read_excel() 默认引擎可能无法读取 .xlsx 文件，需要指定openpyxl引擎
+导入openpxyl库在 read_excel() 中添加 engine='openpyxl'
+问题3：多模态模型调用时图像数据格式不符合 DashScope 接口要求
+DashScope 多模态接口要求图像字段必须以 完整的 Data URL 格式image_data_url = f"data:image/png;base64,{pure_b64}"
+
+处理 CSV / XLSX 文件:ChatOpenAI + QWEN_BASE_URL（走 OpenAI 兼容接口），使用的模型qwen-max
+处理 PNG / JPG 图片（如趋势图、柱状图）：dashscope.Generation.call()（原生 API），视觉语言模型 VLM（如 qwen-vl-plus, qwen-vl-max）
+
+

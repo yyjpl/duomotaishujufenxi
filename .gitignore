@@ -1,0 +1,20 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+env/
+venv/
+.env
+# Jupyter
+.ipynb_checkpoints/
+# Logs and outputs
+output.txt
+reports/
+uploads/
+# IDE/editor
+.vscode/
+.idea/
+# OS
+Thumbs.db
+.DS_Store
